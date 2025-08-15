@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuisine Concept Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .node {
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem; /* Larger rounded corners */
+            padding: 2.5rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            min-height: 150px; /* Larger nodes */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .node:hover {
+            transform: translateY(-8px); /* More pronounced lift on hover */
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        /* --- Line Styling --- */
+        .line-main-vertical {
+            width: 12px; /* Thicker line */
+            height: 100px;
+            background-color: #cbd5e1;
+        }
+        .line-horizontal {
+            width: 100%;
+            height: 12px; /* Thicker line */
+            background-color: #cbd5e1;
+        }
+        .line-node-vertical {
+            width: 12px;
+            height: 50px;
+            background-color: #cbd5e1;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -50px;
+        }
+
+        #modal-overlay.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex items-center justify-center min-h-screen p-8">
+
+    <div class="w-full max-w-7xl text-center">
+        <h1 class="text-7xl md:text-8xl font-bold text-slate-900 mb-10">Concept Map: Cuisine</h1>
+        <p class="text-3xl md:text-4xl text-slate-600 mb-24">A new layout to explore the aspects of cuisine. Click on a concept to view more information.</p>
+
+        <!-- Hierarchical Map Layout -->
+        <div class="flex flex-col items-center">
+            <!-- Top Node -->
+            <div id="cuisine-node" class="node bg-indigo-600 text-white text-5xl md:text-6xl w-[48rem]" role="button" tabindex="0" aria-label="Cuisine concept, click to learn more">
+                Cuisine
+            </div>
+
+            <!-- Connecting Lines and Branch Nodes Container -->
+            <div class="flex flex-col items-center">
+                <!-- Main Vertical Line -->
+                <div class="line-main-vertical"></div>
+                <!-- Main Horizontal Line -->
+                <div class="line-horizontal my-4"></div>
+                
+                <!-- Branch Nodes Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 w-full mt-4">
+                    <div id="ingredients-node" class="node text-4xl" role="button" tabindex="0" aria-label="Ingredients concept, click to learn more">
+                        <div class="line-node-vertical"></div>
+                        Ingredients
+                    </div>
+                    <div id="methods-node" class="node text-4xl" role="button" tabindex="0" aria-label="Cooking Methods concept, click to learn more">
+                        <div class="line-node-vertical"></div>
+                        Cooking Methods
+                    </div>
+                    <div id="flavors-node" class="node text-4xl" role="button" tabindex="0" aria-label="Flavors concept, click to learn more">
+                        <div class="line-node-vertical"></div>
+                        Flavors
+                    </div>
+                    <div id="culture-node" class="node text-4xl" role="button" tabindex="0" aria-label="Cultural Significance concept, click to learn more">
+                        <div class="line-node-vertical"></div>
+                        Cultural Significance
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Modal Content -->
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-7xl h-[80vh] p-16 relative flex flex-col">
+            <button id="modal-close" class="absolute top-8 right-8 text-slate-500 hover:text-slate-800" aria-label="Close modal">
+                <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 id="modal-title" class="text-6xl md:text-7xl font-bold text-slate-900 mb-10"></h2>
+            <div id="modal-body" class="text-left text-3xl text-slate-600 space-y-8 overflow-y-auto">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for each branch
+        const conceptData = {
+            'cuisine-node': {
+                title: 'What is Cuisine?',
+                content: `<p>A style or method of cooking, especially as characteristic of a particular country or region. It's a complex blend of ingredients, techniques, and cultural traditions.</p>`
+            },
+            'ingredients-node': {
+                title: 'Common Ingredients',
+                content: `
+                    <p>These are the building blocks of any dish. They can be grouped into categories like:</p>
+                    <ul class="list-disc list-inside mt-8 space-y-6">
+                        <li><strong>Grains:</strong> Rice, Wheat, Corn, Oats</li>
+                        <li><strong>Proteins:</strong> Chicken, Beef, Fish, Beans, Tofu</li>
+                        <li><strong>Vegetables:</strong> Onions, Peppers, Leafy Greens</li>
+                        <li><strong>Spices & Herbs:</strong> Cumin, Paprika, Basil, Oregano</li>
+                        <li><strong>Fats & Oils:</strong> Olive Oil, Butter, Coconut Milk</li>
+                    </ul>
+                `
+            },
+            'methods-node': {
+                title: 'Cooking Methods',
+                content: `
+                    <p>The techniques used to prepare food, which dramatically affect its texture and flavor.</p>
+                    <ul class="list-disc list-inside mt-8 space-y-6">
+                        <li><strong>Dry Heat:</strong> Baking, Roasting, Grilling, Sautéing</li>
+                        <li><strong>Moist Heat:</strong> Steaming, Boiling, Poaching, Braising</li>
+                        <li><strong>Frying:</strong> Deep-frying, Pan-frying, Stir-frying</li>
+                        <li><strong>No Heat:</strong> Fermenting, Pickling, Curing</li>
+                    </ul>
+                `
+            },
+            'flavors-node': {
+                title: 'Flavor Profiles',
+                content: `
+                    <p>Cuisines are often defined by their signature combination of flavors.</p>
+                    <ul class="list-disc list-inside mt-8 space-y-6">
+                        <li><strong>Basic Tastes:</strong> Sweet, Sour, Salty, Bitter, Umami</li>
+                        <li><strong>Complex Flavors:</strong> Spicy, Smoky, Tangy, Rich, Earthy</li>
+                        <li><strong>Aromatics:</strong> Pungent (Garlic), Herbaceous (Mint), Floral (Rose)</li>
+                    </ul>
+                `
+            },
+            'culture-node': {
+                title: 'Cultural Significance',
+                content: `
+                    <p>Food is deeply connected to culture, tradition, and social life.</p>
+                    <ul class="list-disc list-inside mt-8 space-y-6">
+                        <li><strong>Holidays & Festivals:</strong> Special dishes for celebrations like Thanksgiving or Diwali.</li>
+                        <li><strong>Religious Practices:</strong> Dietary laws (e.g., Halal, Kosher) and ceremonial foods.</li>
+                        <li><strong>Family Traditions:</strong> Secret recipes passed down through generations.</li>
+                        <li><strong>National Identity:</strong> Dishes that represent a country's history and pride (e.g., Pizza for Italy).</li>
+                    </ul>
+                `
+            }
+        };
+
+        // Modal elements
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.getElementById('modal-close');
+
+        // Function to open the modal
+        function openModal(nodeId) {
+            const data = conceptData[nodeId];
+            if (data) {
+                modalTitle.textContent = data.title;
+                modalBody.innerHTML = data.content;
+                modalOverlay.classList.remove('hidden');
+            }
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+        }
+
+        // Add event listeners to each node
+        document.querySelectorAll('.node').forEach(node => {
+            node.addEventListener('click', () => openModal(node.id));
+            node.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    openModal(node.id);
+                }
+            });
+        });
+
+        // Event listeners for closing the modal
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modalOverlay.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

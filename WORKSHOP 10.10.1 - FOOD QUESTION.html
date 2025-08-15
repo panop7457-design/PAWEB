@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Taste of Culture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Earthy Kitchen -->
+    <!-- Application Structure Plan: The application uses a tab-based navigation structure to present each food (Sushi, Pasta, Tacos) and a comparative analysis individually. This prevents information overload and allows focused exploration. A user selects a topic via a large, clear tab, which updates a central content area. The final tab is dedicated to a quantitative visualization, allowing users to easily compare the cultural values represented by each food. This structure guides the user from general introduction to specific exploration and finally to comparative synthesis, all within a unified navigation system. -->
+    <!-- Visualization & Content Choices: Report Info: Cultural values of three foods. -> Goal: Inform & Compare. -> Viz/Presentation Method: 1) Interactive Tabs (HTML/CSS/JS) for individual food details and the comparison chart. 2) Custom CSS icons for visual cues without using images/SVG. 3) Grouped Bar Chart (Chart.js) to compare synthesized cultural values. -> Interaction: Clicking tabs switches content between food descriptions and the chart; hovering the chart shows tooltips. -> Justification: A fully tabbed interface provides a clean, consistent UX. The chart makes abstract qualitative comparisons concrete and easy to grasp. -> Library/Method: Vanilla JS for interactivity, Chart.js for visualization. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .food-icon {
+            /* Enlarged icons for better visibility */
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transform: scale(1); /* Resetting the scale to make it larger */
+        }
+        .sushi-icon .nori { width: 100%; height: 70%; background-color: #2D3748; border-radius: 4px; }
+        .sushi-icon .rice { position: absolute; width: 85%; height: 55%; background-color: #F7FAFC; border-radius: 3px; }
+        .sushi-icon .filling { position: absolute; top: 35%; width: 60%; height: 15%; background-color: #F56565; border-radius: 2px; }
+
+        .pasta-icon .bowl { width: 100%; height: 100%; border: 3px solid #A0AEC0; border-top-color: transparent; border-radius: 50%; position: absolute; }
+        .pasta-icon .noodle { position: absolute; width: 70%; height: 15%; background-color: #FBBF24; border-radius: 9999px; }
+        .pasta-icon .noodle1 { transform: rotate(20deg) translateY(-5px); }
+        .pasta-icon .noodle2 { transform: rotate(-30deg) translateY(5px) translateX(2px); }
+        .pasta-icon .noodle3 { transform: rotate(80deg) translateY(3px) translateX(-4px); width: 50%; }
+
+        .taco-icon .shell { width: 100%; height: 100%; background-color: #F6E05E; border-radius: 50% 50% 0 0; clip-path: polygon(0% 100%, 0% 20%, 100% 20%, 100% 100%); transform: translateY(10%); }
+        .taco-icon .lettuce { position: absolute; top: 25%; width: 70%; height: 15%; background-color: #48BB78; border-radius: 9999px; }
+        .taco-icon .meat { position: absolute; top: 35%; width: 60%; height: 20%; background-color: #9B2C2C; border-radius: 4px; }
+
+        .comparison-icon .bar { position: absolute; bottom: 0; background-color: #A0AEC0; border-radius: 2px; }
+        .comparison-icon .bar1 { left: 15%; width: 20%; height: 50%; }
+        .comparison-icon .bar2 { left: 40%; width: 20%; height: 80%; }
+        .comparison-icon .bar3 { left: 65%; width: 20%; height: 30%; }
+
+        .tab-button {
+            transition: all 0.3s ease-in-out;
+        }
+        .tab-button.active {
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 14px 0 rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .content-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">A Taste of Culture</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Food is more than just sustenance; it's a vibrant expression of a culture's history, values, and environment. This interactive guide explores how iconic dishes tell the unique stories of their origins. Select a topic to begin your culinary journey.
+            </p>
+        </header>
+
+        <main>
+            <section id="food-explorer">
+                <nav class="flex justify-center items-stretch space-x-2 md:space-x-4 mb-8 p-2 bg-gray-100 rounded-full">
+                    <button data-tab="sushi" class="tab-button flex-1 md:flex-initial flex flex-col md:flex-row items-center justify-center p-4 md:px-8 rounded-full text-gray-700 hover:bg-white hover:shadow-sm">
+                        <div class="food-icon sushi-icon"><div class="nori"></div><div class="rice"></div><div class="filling"></div></div>
+                        <span class="mt-2 md:mt-0 md:ml-4 font-semibold text-xl">Sushi</span>
+                    </button>
+                    <button data-tab="pasta" class="tab-button flex-1 md:flex-initial flex flex-col md:flex-row items-center justify-center p-4 md:px-8 rounded-full text-gray-700 hover:bg-white hover:shadow-sm">
+                        <div class="food-icon pasta-icon"><div class="bowl"></div><div class="noodle noodle1"></div><div class="noodle noodle2"></div><div class="noodle noodle3"></div></div>
+                        <span class="mt-2 md:mt-0 md:ml-4 font-semibold text-xl">Pasta</span>
+                    </button>
+                    <button data-tab="tacos" class="tab-button flex-1 md:flex-initial flex flex-col md:flex-row items-center justify-center p-4 md:px-8 rounded-full text-gray-700 hover:bg-white hover:shadow-sm">
+                        <div class="food-icon taco-icon"><div class="shell"></div><div class="lettuce"></div><div class="meat"></div></div>
+                        <span class="mt-2 md:mt-0 md:ml-4 font-semibold text-xl">Tacos</span>
+                    </button>
+                    <button data-tab="comparison" class="tab-button flex-1 md:flex-initial flex flex-col md:flex-row items-center justify-center p-4 md:px-8 rounded-full text-gray-700 hover:bg-white hover:shadow-sm">
+                        <div class="food-icon comparison-icon"><div class="bar bar1"></div><div class="bar bar2"></div><div class="bar bar3"></div></div>
+                        <span class="mt-2 md:mt-0 md:ml-4 font-semibold text-xl">Comparison</span>
+                    </button>
+                </nav>
+
+                <div id="content-container" class="bg-white rounded-2xl shadow-lg p-6 md:p-10 min-h-[450px] md:min-h-[500px]">
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-base">
+            <p>Interactive cultural report generated based on provided source material.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contentData = {
+                sushi: {
+                    type: 'food',
+                    title: 'Sushi: The Art of Simplicity',
+                    values: ['Precision', 'Simplicity', 'Respect for Nature'],
+                    text: "This dish represents the Japanese values of precision, simplicity, and respect for nature. Originating as a way to preserve fish in fermented rice, sushi evolved into an art form. Its preparation requires immense skill and attention to detail, from the perfectly seasoned rice to the masterfully cut fish. It showcases the fresh, high-quality seafood available from the waters surrounding the island nation, reflecting a deep connection to the sea."
+                },
+                pasta: {
+                    type: 'food',
+                    title: 'Pasta: The Heart of the Table',
+                    values: ['Family', 'Resourcefulness', 'Regional Pride'],
+                    text: "Pasta embodies the Italian ideals of family, resourcefulness, and regional pride. While its exact origins are debated, it became a staple in Italy due to the country's ideal climate for growing durum wheat. The countless shapes and sauces are not random; they are tied to the specific history and agriculture of each region. At its heart, a communal food, meant to be shared in large, lively gatherings, symbolizing warmth and hospitality."
+                },
+                tacos: {
+                    type: 'food',
+                    title: 'Tacos: A Celebration of Diversity',
+                    values: ['Ingenuity', 'Diversity', 'Community'],
+                    text: "Tacos are a vibrant symbol of Mexico's ingenuity, diversity, and community. The concept of using a tortilla to hold various fillings dates back to Mexican silver miners who needed a convenient, edible 'spoon.' The taco is endlessly adaptable, with fillings that reflect the diverse culinary landscape of Mexico—from coastal fish tacos to the slow-cooked pork of the central regions. They are often associated with street food culture, representing a lively, accessible, and social way of eating."
+                },
+                comparison: {
+                    type: 'chart',
+                    title: 'A Visual Comparison',
+                    text: "While each dish is unique, we can find common threads in the values they represent. This chart visually translates the cultural qualities discussed in the text, allowing for an at-a-glance comparison of their core identities. Hover over the bars to see the scores for each dish."
+                }
+            };
+
+            const chartAPIData = {
+                labels: ['Community', 'Simplicity / Precision', 'Resourcefulness', 'Diversity / Adaptability'],
+                datasets: [
+                    { label: 'Sushi', data: [3, 9, 6, 4], backgroundColor: 'rgba(245, 101, 101, 0.7)', borderColor: 'rgba(245, 101, 101, 1)', borderWidth: 1, borderRadius: 4 },
+                    { label: 'Pasta', data: [8, 5, 9, 6], backgroundColor: 'rgba(251, 191, 36, 0.7)', borderColor: 'rgba(251, 191, 36, 1)', borderWidth: 1, borderRadius: 4 },
+                    { label: 'Tacos', data: [9, 4, 8, 9], backgroundColor: 'rgba(249, 115, 22, 0.7)', borderColor: 'rgba(249, 115, 22, 1)', borderWidth: 1, borderRadius: 4 }
+                ]
+            };
+
+            const contentContainer = document.getElementById('content-container');
+            const tabs = document.querySelectorAll('.tab-button');
+            let activeTab = 'sushi';
+            let culturalChart = null;
+
+            function renderChart() {
+                const canvas = document.getElementById('culturalValuesChart');
+                if (!canvas) return;
+                if (culturalChart) {
+                    culturalChart.destroy();
+                }
+                const ctx = canvas.getContext('2d');
+                culturalChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: chartAPIData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, grid: { drawBorder: false }, ticks: { color: '#9CA3AF' } },
+                            x: { grid: { display: false }, ticks: { color: '#9CA3AF', font: { size: 18 } } }
+                        },
+                        plugins: {
+                            legend: { position: 'top', labels: { color: '#4A4A4A', font: { weight: '600' } } },
+                            tooltip: {
+                                backgroundColor: '#2D3748',
+                                titleFont: { weight: 'bold' },
+                                bodyFont: { weight: 'normal' },
+                                displayColors: true,
+                                cornerRadius: 4,
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) { label += ': '; }
+                                        if (context.parsed.y !== null) { label += context.parsed.y + ' / 10'; }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderContent(tabId) {
+                const data = contentData[tabId];
+                if (!data) return;
+
+                let html = '';
+                if (data.type === 'food') {
+                    const valuesHtml = data.values.map(value =>
+                        `<span class="inline-block bg-gray-100 text-gray-700 rounded-full px-3 py-1 text-xl font-semibold mr-2 mb-2">${value}</span>`
+                    ).join('');
+                    html = `
+                        <div id="${tabId}-content" class="content-panel active">
+                            <h3 class="text-5xl font-bold text-gray-800 mb-6">${data.title}</h3>
+                            <div class="mb-8">${valuesHtml}</div>
+                            <p class="text-2xl text-gray-600 leading-relaxed">${data.text}</p>
+                        </div>
+                    `;
+                } else if (data.type === 'chart') {
+                    html = `
+                        <div id="${tabId}-content" class="content-panel active">
+                            <div class="text-center mb-8">
+                                <h2 class="text-5xl font-bold text-gray-800 mb-4">${data.title}</h2>
+                                <p class="text-2xl text-gray-600 max-w-3xl mx-auto">${data.text}</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="culturalValuesChart"></canvas>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                contentContainer.innerHTML = html;
+
+                if (data.type === 'chart') {
+                    renderChart();
+                }
+            }
+
+            function handleTabClick(e) {
+                const button = e.target.closest('.tab-button');
+                if (!button) return;
+
+                const tabId = button.dataset.tab;
+                if (tabId === activeTab) return;
+
+                activeTab = tabId;
+                tabs.forEach(t => t.classList.remove('active'));
+                button.classList.add('active');
+                renderContent(tabId);
+            }
+
+            tabs.forEach(tab => tab.addEventListener('click', handleTabClick));
+
+            function init() {
+                document.querySelector(`.tab-button[data-tab="${activeTab}"]`).classList.add('active');
+                renderContent(activeTab);
+            }
+
+            init();
+        });
+    </script>
+</body>
+</html>

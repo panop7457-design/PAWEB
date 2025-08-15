@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Flashcards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        /* The main container for the scene */
+        .scene {
+            /* Updated dimensions to be 1600px by 650px */
+            width: 1600px;
+            height: 650px;
+            perspective: 1000px;
+        }
+        /* The card container, which handles the 3D flip */
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* The class that gets toggled to flip the card */
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        /* Shared styles for both front and back of the card */
+        .card-face {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: background-color 0.5s ease;
+        }
+        /* Back of the card styling */
+        .card-face-back {
+            transform: rotateY(180deg);
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow-y: auto;
+        }
+        .nav-btn {
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+        .sentence-list {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Adjust the main container to handle the new dimensions on larger screens */
+        @media (min-width: 1600px) {
+            .max-w-2xl {
+                max-width: 1600px;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-[1600px] mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-slate-800 text-center mb-4">Vocabulary Flashcards</h1>
+        <p id="card-counter" class="text-center text-slate-500 mb-8 font-medium"></p>
+
+        <!-- 3D Scene Container -->
+        <div class="scene">
+            <!-- Flippable Card -->
+            <div id="flashcard" class="card">
+                <!-- Front of the Card -->
+                <div id="card-front" class="card-face card-face-front">
+                    <!-- Adjusted font size to look better on a larger card -->
+                    <h2 id="card-word" class="text-8xl font-bold text-white text-center"></h2>
+                </div>
+                <!-- Back of the Card -->
+                <div id="card-back" class="card-face card-face-back bg-white">
+                    <div class="w-full">
+                        <p class="text-3xl text-slate-500 mb-1 font-semibold">Definition</p>
+                        <!-- Adjusted font size for the definition -->
+                        <p id="card-definition" class="text-5xl text-slate-800 mb-6"></p>
+                        <hr class="my-4 border-slate-200">
+                        <p class="text-3xl text-slate-500 mb-2 font-semibold">Example Sentences</p>
+                        <!-- Adjusted font size for sentences -->
+                        <ul id="card-sentences" class="sentence-list text-4xl text-slate-700 space-y-2">
+                            <!-- Sentences will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex justify-center items-center mt-8 space-x-4">
+            <button id="prev-btn" class="nav-btn bg-white text-slate-700 font-bold py-3 px-6 rounded-lg shadow-md hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-300">
+                &larr; Previous
+            </button>
+            <button id="next-btn" class="nav-btn bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                Next &rarr;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Card Data ---
+        const cardData = [
+            {
+                word: "Aroma",
+                definition: "A distinct, typically pleasant smell.",
+                sentences: [
+                    "The aroma of freshly brewed coffee filled the air.",
+                    "She loved the sweet aroma of baking cookies.",
+                    "A pleasant aroma of lavender came from the garden."
+                ],
+                color: "bg-rose-500"
+            },
+            {
+                word: "Consumption",
+                definition: "The act of eating, drinking, or using something up.",
+                sentences: [
+                    "The country's energy consumption has increased dramatically.",
+                    "Doctors recommend reducing the consumption of processed foods.",
+                    "His consumption of literature was vast and varied."
+                ],
+                color: "bg-amber-500"
+            },
+            {
+                word: "Edible",
+                definition: "Safe or fit to be eaten.",
+                sentences: [
+                    "The guide pointed out which berries were edible.",
+                    "Not all parts of the plant are edible.",
+                    "They decorated the cake with edible flowers."
+                ],
+                color: "bg-emerald-500"
+            },
+            {
+                word: "Nutrient",
+                definition: "A substance that provides nourishment essential for life and growth.",
+                sentences: [
+                    "A balanced diet provides every essential nutrient.",
+                    "This fertilizer is rich in the nutrients that plants need.",
+                    "Vitamin C is an important nutrient for the immune system."
+                ],
+                color: "bg-sky-500"
+            },
+            {
+                word: "Preference",
+                definition: "A greater liking for one thing over another.",
+                sentences: [
+                    "He stated his preference for classical music over pop.",
+                    "Do you have a color preference for your new car?",
+                    "Her food preference is for savory dishes, not sweet ones."
+                ],
+                color: "bg-violet-500"
+            },
+            {
+                word: "Savory",
+                definition: "Salty or spicy, rather than sweet.",
+                sentences: [
+                    "The savory smell of roasting garlic made him hungry.",
+                    "She prepared a savory tart filled with cheese and herbs.",
+                    "I prefer a savory breakfast, like eggs and toast."
+                ],
+                color: "bg-slate-600"
+            }
+        ];
+
+        // --- DOM Elements ---
+        const flashcard = document.getElementById('flashcard');
+        const cardFront = document.getElementById('card-front');
+        const cardWordEl = document.getElementById('card-word');
+        const cardDefinitionEl = document.getElementById('card-definition');
+        const cardSentencesEl = document.getElementById('card-sentences');
+        const cardCounterEl = document.getElementById('card-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // --- State Variables ---
+        let currentCardIndex = 0;
+        let shuffledCards = [];
+        let currentCardColor = '';
+
+        // --- Functions ---
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function displayCard() {
+            if (flashcard.classList.contains('is-flipped')) {
+                flashcard.classList.remove('is-flipped');
+            }
+            
+            setTimeout(() => {
+                const currentCard = shuffledCards[currentCardIndex];
+                
+                // Update text content
+                cardWordEl.textContent = currentCard.word;
+                cardDefinitionEl.textContent = currentCard.definition;
+                
+                // Clear and update sentences, highlighting the vocab word
+                cardSentencesEl.innerHTML = '';
+                currentCard.sentences.forEach(sentence => {
+                    const li = document.createElement('li');
+                    const regex = new RegExp(`\\b(${currentCard.word})\\b`, 'gi');
+                    const highlightedSentence = sentence.replace(regex, `<strong class="font-bold text-slate-900">$1</strong>`);
+                    li.innerHTML = highlightedSentence;
+                    cardSentencesEl.appendChild(li);
+                });
+
+                // Update card color
+                if (currentCardColor) {
+                    cardFront.classList.remove(currentCardColor);
+                }
+                currentCardColor = currentCard.color;
+                cardFront.classList.add(currentCardColor);
+
+                // Update counter
+                cardCounterEl.textContent = `Card ${currentCardIndex + 1} of ${shuffledCards.length}`;
+            }, 200);
+        }
+
+        function flipCard() {
+            flashcard.classList.toggle('is-flipped');
+        }
+
+        function showNextCard() {
+            currentCardIndex = (currentCardIndex + 1) % shuffledCards.length;
+            displayCard();
+        }
+
+        function showPrevCard() {
+            currentCardIndex = (currentCardIndex - 1 + shuffledCards.length) % shuffledCards.length;
+            displayCard();
+        }
+        
+        function start() {
+            currentCardIndex = 0;
+            shuffledCards = [...cardData];
+            shuffleArray(shuffledCards);
+            displayCard();
+        }
+
+        // --- Event Listeners ---
+        flashcard.addEventListener('click', flipCard);
+        nextBtn.addEventListener('click', showNextCard);
+        prevBtn.addEventListener('click', showPrevCard);
+
+        // --- Initial Load ---
+        window.onload = start;
+
+    </script>
+</body>
+</html>

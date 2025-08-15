@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Diary of Anne Frank: Act I - A Student's Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hero section uses a CSS gradient */
+        .hero-section {
+            background: linear-gradient(to right, #4f46e5, #818cf8);
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* Ensure cards in a row are the same height */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        /* Styles for the tab navigation */
+        .tab-btn {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .tab-btn.active {
+            border-bottom: 3px solid #4f46e5;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        /* Corrected list styling for better alignment */
+        .content-list {
+            list-style-position: outside; /* Puts bullets outside the text block */
+            padding-left: 1.5rem; /* Adds padding for a clean indent */
+        }
+        .content-list li {
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-indigo-600">The Diary of Anne Frank: Act I</h1>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20 px-6">
+        <div class="container mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">A Story of Hope in Hiding</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">Discover the world of Anne Frank and her family as they hide from the Nazis during World War II. This is the story of their lives, their fears, and their unshakeable spirit in the face of darkness.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <!-- Added max-w-7xl to constrain the width of the main content for better readability -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- Tab Navigation -->
+        <div class="border-b border-gray-300 mb-8">
+            <div class="flex flex-wrap space-x-4 md:space-x-8">
+                <button id="defaultOpen" class="tab-btn py-4 px-2 md:px-4 text-lg" onclick="openTab(event, 'intro')">Who Was Anne Frank?</button>
+                <button class="tab-btn py-4 px-2 md:px-4 text-lg" onclick="openTab(event, 'characters')">The Characters</button>
+                <button class="tab-btn py-4 px-2 md:px-4 text-lg" onclick="openTab(event, 'story')">The Story of Act I</button>
+                <button class="tab-btn py-4 px-2 md:px-4 text-lg" onclick="openTab(event, 'themes')">Key Themes & Moments</button>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="intro" class="tab-content">
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8">Who Was Anne Frank?</h2>
+                <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-8">
+                    <img src="https://placehold.co/150x150/e0e7ff/312e81?text=Anne" alt="A portrait of Anne Frank" class="rounded-full w-36 h-36 md:w-48 md:h-48 object-cover border-4 border-indigo-200 flex-shrink-0">
+                    <ul class="list-disc content-list text-lg">
+                        <li><strong>Anne Frank</strong> was a Jewish teenager living in Amsterdam during World War II.</li>
+                        <li>When the Nazis occupied the Netherlands, her family went into hiding to escape persecution.</li>
+                        <li>They hid in a secret apartment behind a bookcase, called the <strong>"Secret Annex."</strong></li>
+                        <li>For over two years, Anne wrote about her experiences in a diary.</li>
+                        <li>The play is based on her diary, showing us her life in hiding through her own words.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <div id="characters" class="tab-content" style="display:none;">
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8">The People of the Secret Annex</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 flex flex-col">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">The Frank Family</h3>
+                        <ul class="list-disc content-list space-y-2">
+                            <li><strong>Anne:</strong> A lively, curious, and optimistic 13-year-old.</li>
+                            <li><strong>Otto (Pim):</strong> Anne's calm, wise father; the group's leader.</li>
+                            <li><strong>Edith:</strong> Anne's quiet, reserved mother who often worries.</li>
+                            <li><strong>Margot:</strong> Anne's polite, studious 18-year-old sister.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-6 flex flex-col">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">The Van Daan Family</h3>
+                        <ul class="list-disc content-list space-y-2">
+                            <li><strong>Mr. Van Daan:</strong> Often selfish and irritable, especially about food.</li>
+                            <li><strong>Mrs. Van Daan:</strong> A materialistic and sometimes dramatic woman.</li>
+                            <li><strong>Peter:</strong> Their shy, awkward 16-year-old son with his cat, Mouschi.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-6 flex flex-col">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">The Others</h3>
+                        <ul class="list-disc content-list space-y-2">
+                            <li><strong>Mr. Dussel:</strong> A fussy dentist who joins the group later and shares a room with Anne.</li>
+                            <li><strong>Miep Gies & Mr. Kraler:</strong> Brave Dutch friends who risk their lives to help the families.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="story" class="tab-content" style="display:none;">
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-8">The Story of Act I: Life in Hiding</h2>
+                <div class="space-y-8">
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">The Rules of the Annex</h3>
+                        <ul class="list-disc content-list">
+                            <li>The families must live in <strong>complete silence</strong> from 8 AM to 6 PM.</li>
+                            <li>They cannot speak above a whisper, run water, or flush the toilet.</li>
+                            <li>Any noise could alert the workers in the warehouse below.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">Growing Tensions</h3>
+                        <ul class="list-disc content-list">
+                            <li>Living in cramped quarters for months leads to many conflicts.</li>
+                            <li>Anne's energetic personality often annoys the adults.</li>
+                            <li>Anne feels misunderstood by her mother and feels closer to her father.</li>
+                            <li>The Van Daans argue constantly over food, cigarettes, and other stresses.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">A Frightening Night</h3>
+                        <ul class="list-disc content-list">
+                            <li>Anne has a terrifying nightmare and screams that the Green Police (Nazi police) are taking her away.</li>
+                            <li>Her screams wake everyone and remind them of the constant, real danger they are in.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">A Glimmer of Hope: Hanukkah</h3>
+                        <ul class="list-disc content-list">
+                            <li>Anne lifts everyone's spirits by giving them thoughtful, handmade Hanukkah gifts.</li>
+                            <li>This moment of joy is shattered by a loud crash from a thief downstairs.</li>
+                            <li>They are terrified the thief will report them to the police.</li>
+                            <li>The act ends with the families singing the Hanukkah song—an act of defiance and faith against their fear.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div id="themes" class="tab-content" style="display:none;">
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-8">Key Themes & Moments</h2>
+                <div class="space-y-8">
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">The Frame Story: A Sad Beginning</h3>
+                        <ul class="list-disc content-list">
+                            <li>The play begins in <strong>1945</strong>, after the war is over.</li>
+                            <li>Mr. Frank is the only survivor and has returned to the Annex. He is heartbroken.</li>
+                            <li>When he finds Anne's diary, the play flashes back to 1942, and the main story begins.</li>
+                            <li>This structure tells the audience from the start that the story will end in tragedy.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">The Star of David: A Symbol of Identity</h3>
+                        <ul class="list-disc content-list">
+                            <li>The Nazis forced all Jews to wear a yellow Star of David to mark them for persecution.</li>
+                            <li><strong>Peter</strong> rips his star off, calling it a "brand" that was used to "spit on" him. He sees it as a symbol of oppression.</li>
+                            <li><strong>Anne</strong> can't bring herself to burn her star. She says, "after all, it is the Star of David, isn't it?" She still sees it as a symbol of her faith and heritage.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">Mr. Dussel's News: The Harsh Reality</h3>
+                        <ul class="list-disc content-list">
+                            <li>When Mr. Dussel joins the Annex, he brings news from the outside world.</li>
+                            <li>He tells them that hundreds of Jews are disappearing every day, including many of their friends like Anne's best friend, <strong>Jopie de Waal</strong>.</li>
+                            <li>This news is devastating. It destroys their hope that things might be getting better and brings the horror of the war right into their hiding place.</li>
+                        </ul>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-indigo-700">Anne's Inner Conflict: The "Two Annes"</h3>
+                        <ul class="list-disc content-list">
+                            <li>After her nightmare, Anne rejects her mother's comfort and asks for her father.</li>
+                            <li>She confesses to her father that she feels like two different people.</li>
+                            <li>There's the "mean Anne" on the outside, who is loud and causes trouble because she's afraid people will laugh at her if she's serious.</li>
+                            <li>Then there's the "good Anne" on the inside, who is sweeter and wants to be better. This shows her deep self-awareness and maturity.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16 py-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 Student Guide. Created to explore the enduring legacy of Anne Frank.</p>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for tab functionality
+        function openTab(evt, tabName) {
+            // Get all elements with class="tab-content" and hide them
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Get all elements with class="tab-btn" and remove the class "active"
+            const tablinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // Get the element with id="defaultOpen" and click on it to open the first tab by default
+        document.getElementById("defaultOpen").click();
+    </script>
+
+</body>
+</html>

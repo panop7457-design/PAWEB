@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Analysis Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Animations for individual elements */
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInFromRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* New animations for the main container transition */
+        @keyframes scaleOut {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(0.95); opacity: 0; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-fade-in-slide-up { animation: fadeInSlideUp 0.5s ease-out forwards; }
+        .animate-slide-in { animation: slideInFromRight 0.5s ease-out forwards; }
+
+        /* Classes to trigger the main container animations */
+        .transition-out { animation: scaleOut 0.4s ease-in forwards; }
+        .transition-in { animation: scaleIn 0.4s ease-out forwards; }
+
+        /* Staggered delay for options */
+        .option-1 { animation-delay: 0.2s; }
+        .option-2 { animation-delay: 0.3s; }
+        .option-3 { animation-delay: 0.4s; }
+        .option-4 { animation-delay: 0.5s; }
+
+        /* Styling for the answer options */
+        .option-box {
+            background-color: #eff6ff; /* blue-50 */
+            border: 2px solid #93c5fd; /* blue-300 */
+            color: #1e40af; /* blue-800 */
+            transition: all 0.2s ease-in-out;
+        }
+        .option-box:hover {
+            background-color: #dbeafe; /* blue-100 */
+            transform: translateY(-2px);
+        }
+        .option-box.correct { background-color: #10b981; border-color: #059669; color: white; }
+        .option-box.incorrect { background-color: #ef4444; border-color: #dc2626; color: white; }
+        .option-box.disabled { opacity: 0.7; pointer-events: none; }
+
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen py-10">
+    <div id="mainContainer" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-3xl mx-4">
+        
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">Character Analysis</h1>
+            <p class="text-gray-600 mt-2">Read each story and answer the questions that follow.</p>
+        </div>
+
+        <!-- This div will hold the content that transitions -->
+        <div id="transitionContent">
+            <!-- Reading Passage Container (will be updated dynamically) -->
+            <div id="readingPassage" class="bg-gray-50 border border-gray-200 p-5 rounded-lg mb-8 min-h-[200px]">
+                <!-- Excerpt will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Quiz Area -->
+            <div id="quizArea">
+                <div id="questionContainer" class="mb-6"></div>
+                <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Results Display -->
+            <div id="resultsArea" class="hidden text-center">
+                <h2 class="text-2xl font-bold text-gray-800">Great Job!</h2>
+                <p id="scoreText" class="text-xl text-gray-600 my-4"></p>
+                <button id="restartButton" class="bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-blue-700">
+                    Try Again
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="mt-8 text-center">
+            <button id="nextButton" class="bg-gray-800 text-white font-semibold py-3 px-8 rounded-lg hover:bg-gray-900 hidden">
+                Next &rarr;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- QUIZ DATA ---
+            const stories = [
+                {
+                    title: "The Clockmaker's Apprentice",
+                    excerpt: "The old clock in the town square had stopped working years ago, its hands frozen at a quarter past three. While most villagers just saw it as a broken landmark, young Elara saw a challenge. She spent weeks in the library, poring over dusty books about clockwork and mechanics, taking careful notes in a leather-bound journal. \n\nArmed with her new knowledge, she asked the mayor for permission to fix it. He laughed, but agreed. For a month, the town watched as Elara climbed the clock tower every day, cleaning gears and mending springs. Many doubted her, but she never wavered, driven by a quiet focus to see the clock's hands move once more.",
+                    questions: [
+                        {
+                            question: "Which words best describe Elara's character?",
+                            options: ["Impulsive and careless", "Studious and determined", "Shy and withdrawn", "Loud and boastful"],
+                            answer: "Studious and determined"
+                        },
+                        {
+                            question: "What does the mayor's laughter suggest about his initial belief in Elara?",
+                            options: ["He was angry with her.", "He was certain she would succeed.", "He was amused and skeptical.", "He was worried about the clock."],
+                            answer: "He was amused and skeptical."
+                        }
+                    ]
+                },
+                {
+                    title: "The Storyteller's Secret",
+                    excerpt: "Marcus was known for his stories. At lunchtime, he’d have a crowd of classmates listening as he described battling dragons. The truth was, his weekend was usually spent doing chores. But Marcus believed a little exaggeration made life more exciting for everyone. He loved seeing the amazed looks on his friends' faces.\n\nOne day, a new student, Leo, asked Marcus to show him the 'secret cave' he'd talked about. Marcus felt a pang of guilt. He couldn't produce a cave that didn't exist. Instead of lying further, he admitted, 'I made it up. I just like making stories.' To his surprise, Leo grinned and said, 'You're good at it! Maybe we can write one together.'",
+                    questions: [
+                        {
+                            question: "What does this story reveal about Marcus?",
+                            options: ["He is mean-spirited.", "He is a dishonest person who never learns.", "He is imaginative but learns the value of honesty.", "He is a true adventurer."],
+                            answer: "He is imaginative but learns the value of honesty."
+                        },
+                        {
+                            question: "How does Leo's reaction to Marcus's confession affect the story?",
+                            options: ["It makes Marcus feel more guilty.", "It creates a conflict between them.", "It turns guilt into a positive opportunity.", "It shows that Leo is also a liar."],
+                            answer: "It turns guilt into a positive opportunity."
+                        }
+                    ]
+                },
+                {
+                    title: "The Bake Sale Dilemma",
+                    excerpt: "The annual bake sale was the biggest event at school, and Sofia had a reputation to uphold: she always won 'Best Brownie.' This year, however, her classmate, Ben, had also entered the brownie category. Sofia saw him struggling, accidentally spilling flour and looking flustered. An easy victory was right there for the taking.\n\nInstead, Sofia walked over to Ben's station. 'Hey,' she said gently, 'want a tip? If you melt the butter first, the batter is smoother.' Ben looked up, surprised, and nodded gratefully. She spent the next ten minutes helping him, knowing it might cost her the blue ribbon.",
+                    questions: [
+                        {
+                            question: "Sofia's actions show that she values...",
+                            options: ["Winning above all else.", "Her reputation as the best baker.", "Kindness and sportsmanship over winning.", "Getting others to do her work."],
+                            answer: "Kindness and sportsmanship over winning."
+                        },
+                        {
+                            question: "What internal conflict does Sofia face in this story?",
+                            options: ["Whether to make brownies or cookies.", "Her desire to win vs. her desire to be helpful.", "Whether to follow the recipe or not.", "Her fear of losing vs. her dislike of Ben."],
+                            answer: "Her desire to win vs. her desire to be helpful."
+                        }
+                    ]
+                },
+                {
+                    title: "The Terrifying Presentation",
+                    excerpt: "Javier hated public speaking. When his teacher assigned a presentation, a knot formed in his stomach. He practiced in his room until he knew the speech by heart, but the thought of standing before the class was terrifying. He even considered pretending to be sick to avoid it.\n\nOn the day of the presentation, his hands were trembling. He walked to the front of the room, took a deep breath, and looked at his notecards. He started hesitantly, his voice barely a whisper. But as he went on, he remembered his practice and found his rhythm. He spoke clearly and finished his last sentence with a newfound confidence.",
+                    questions: [
+                        {
+                            question: "What does Javier's journey in this excerpt demonstrate?",
+                            options: ["He is naturally a great speaker.", "He is not a dedicated student.", "He is able to overcome his fears through preparation.", "He decided to give up on his presentation."],
+                            answer: "He is able to overcome his fears through preparation."
+                        },
+                        {
+                            question: "What is the main internal conflict Javier faces?",
+                            options: ["His desire to get a good grade vs. his intense fear.", "His dislike for the teacher vs. his need to pass.", "His lack of preparation vs. his desire to succeed.", "His anger at his classmates vs. his fear."],
+                            answer: "His desire to get a good grade vs. his intense fear."
+                        }
+                    ]
+                },
+                {
+                    title: "The Quiet Observer",
+                    excerpt: "Lena was an observer. While her friends were the ones scoring goals in soccer or starring in the school play, Lena was the one on the sidelines with a sketchbook. She noticed things others missed: the way the sunlight filtered through the leaves, the worried expression on a friend's face, the pattern of cracks in the sidewalk.\n\nHer art teacher, Ms. Davis, saw her talent. 'You have a gift for seeing the world, Lena,' she said, looking at a detailed drawing of an old, gnarled tree. Lena just shrugged, a little embarrassed by the praise. For her, drawing wasn't about getting attention; it was simply how she understood the world around her.",
+                    questions: [
+                        {
+                            question: "Which of these best describes Lena's personality?",
+                            options: ["Outgoing and athletic", "Quiet and perceptive", "Eager for the spotlight", "Uninterested in her surroundings"],
+                            answer: "Quiet and perceptive"
+                        },
+                        {
+                            question: "How does Lena feel about receiving praise from her teacher?",
+                            options: ["She is proud and confident.", "She is angry that she was noticed.", "She is modest and a little embarrassed.", "She doesn't believe her teacher."],
+                            answer: "She is modest and a little embarrassed."
+                        }
+                    ]
+                },
+                {
+                    title: "The Rainy Camping Trip",
+                    excerpt: "The camping trip was supposed to be fun, but a sudden downpour had soaked their tent and supplies. Everyone was complaining about the mud and the cold, except for Chloe. While others sulked, she gathered fallen branches to create a dry platform for their backpacks and used her water bottle to collect fresh rainwater.\n\n'Complaining won't make us dry,' she said with a cheerful grin, wringing out a wet sock. 'But a little work might.' Her positive attitude was infectious. Soon, others started helping, and what felt like a disaster slowly turned into a manageable, if damp, adventure.",
+                    questions: [
+                        {
+                            question: "Chloe's behavior in this situation shows that she is...",
+                            options: ["A complainer who gives up easily.", "Someone who doesn't understand the problem.", "A practical and optimistic leader.", "Bossy and demanding."],
+                            answer: "A practical and optimistic leader."
+                        },
+                        {
+                            question: "The phrase 'her positive attitude was infectious' means that...",
+                            options: ["She was getting everyone sick.", "Her good mood spread to the other campers.", "She was secretly upset.", "Her complaining made others complain too."],
+                            answer: "Her good mood spread to the other campers."
+                        }
+                    ]
+                },
+                {
+                    title: "The Last Dollar",
+                    excerpt: "Sam had been saving his allowance for months to buy the new 'Galaxy Voyager' video game. He was only one dollar away. As he walked home from the store, dreaming of his purchase, he saw a small, lost dog shivering by the side of the road. It had a collar, but the tag was a phone number he didn't recognize.\n\nHe knew what he had to do. He used his last dollar to use a pay phone at the corner store. He called the number, and a relieved owner answered. Sam waited with the dog until the owner arrived, knowing his video game would have to wait another week. He didn't regret it.",
+                    questions: [
+                        {
+                            question: "This story shows that Sam is a character who is...",
+                            options: ["Selfish and focused on his own wants.", "Irresponsible with his money.", "Compassionate and selfless.", "Afraid of dogs."],
+                            answer: "Compassionate and selfless."
+                        },
+                        {
+                            question: "What does Sam's choice to use his last dollar on the phone call show about his priorities?",
+                            options: ["He believes his game is most important.", "He believes helping others is more important than his wants.", "He thinks he will get a reward.", "He is not good at saving money."],
+                            answer: "He believes helping others is more important than his wants."
+                        }
+                    ]
+                },
+                {
+                    title: "The Helpful Neighbor",
+                    excerpt: "Every time a big storm was forecast, old Mr. Henderson would check on his neighbors. He'd knock on Mrs. Gable's door to make sure she had enough batteries for her radio and help young Mr. Chen bring his potted plants inside. He never waited to be asked; he just did it.\n\nSome of the newer residents found him a bit nosy, but those who had lived there for years knew his true nature. He remembered the blizzard of '98, when the power was out for a week. He had shared his firewood and canned food with anyone who needed it. For him, being a neighbor meant looking out for one another.",
+                    questions: [
+                        {
+                            question: "Mr. Henderson's actions reveal that he is a very...",
+                            options: ["Private and solitary person.", "Curious and interfering neighbor.", "Community-minded and caring person.", "Forgetful and disorganized man."],
+                            answer: "Community-minded and caring person."
+                        },
+                        {
+                            question: "Why might new residents think Mr. Henderson is 'a bit nosy'?",
+                            options: ["Because he asks for money.", "Because they don't yet understand his helpful intentions.", "Because he is unfriendly to them.", "Because he complains about their yards."],
+                            answer: "Because they don't yet understand his helpful intentions."
+                        }
+                    ]
+                },
+                {
+                    title: "The Creature of Habit",
+                    excerpt: "Priya was a creature of habit. She ate the same oatmeal for breakfast every morning, walked the same route to school, and sat at the same desk in every class. Her life was a comfortable, predictable pattern, and she liked it that way. Surprises made her anxious.\n\nSo, when her teacher announced a 'classroom swap' day with another class, Priya's stomach fluttered with nerves. A new room, a new teacher, new students—it was too much change. She spent the whole morning worrying, unable to focus. The unknown was not a friend to her.",
+                    questions: [
+                        {
+                            question: "Based on this passage, Priya can best be described as someone who...",
+                            options: ["Loves adventure and new experiences.", "Is outgoing and makes friends easily.", "Finds comfort in routine and dislikes change.", "Is a very messy and disorganized person."],
+                            answer: "Finds comfort in routine and dislikes change."
+                        },
+                        {
+                            question: "What is the main cause of Priya's anxiety in the story?",
+                            options: ["The difficult school work.", "An argument with a friend.", "A sudden, unexpected change to her schedule.", "The teacher being mean to her."],
+                            answer: "A sudden, unexpected change to her schedule."
+                        }
+                    ]
+                },
+                {
+                    title: "The Robot Competition",
+                    excerpt: "When the team's robot failed to work just minutes before the competition, everyone started pointing fingers. 'It's your fault for the bad wiring!' one member said. 'No, it's your fault for the weak code!' another shot back. But Maya held up her hands for silence.\n\n'Blaming each other is a waste of time,' she stated calmly. 'We have five minutes. Let's work the problem. Liam, check the power source. Aisha, double-check the main loop in the code. I'll re-secure the motor connections. Let's go.' Her clear direction stopped the argument, and everyone immediately got to work.",
+                    questions: [
+                        {
+                            question: "What character trait does Maya demonstrate in this situation?",
+                            options: ["She is shy and avoids conflict.", "She is a decisive and focused leader.", "She is quick to blame others for problems.", "She doesn't know how to fix the robot."],
+                            answer: "She is a decisive and focused leader."
+                        },
+                        {
+                            question: "Why is Maya's first action to stop the argument?",
+                            options: ["She wants to find out who is to blame.", "She is afraid of her teammates.", "She knows that arguing is unproductive and wastes time.", "She wants to quit the competition."],
+                            answer: "She knows that arguing is unproductive and wastes time."
+                        }
+                    ]
+                }
+            ];
+
+            // --- DOM ELEMENTS ---
+            const transitionContent = document.getElementById('transitionContent');
+            const readingPassageContainer = document.getElementById('readingPassage');
+            const quizArea = document.getElementById('quizArea');
+            const questionContainer = document.getElementById('questionContainer');
+            const optionsContainer = document.getElementById('optionsContainer');
+            const resultsArea = document.getElementById('resultsArea');
+            const scoreText = document.getElementById('scoreText');
+            const restartButton = document.getElementById('restartButton');
+            const nextButton = document.getElementById('nextButton');
+
+            // --- QUIZ STATE ---
+            let currentStoryIndex = 0;
+            let currentQuestionIndex = 0;
+            let score = 0;
+            const totalQuestions = stories.reduce((total, story) => total + story.questions.length, 0);
+
+            // This function only updates the question and answer part of the screen
+            function updateQuizArea() {
+                const currentStory = stories[currentStoryIndex];
+                const currentQuestion = currentStory.questions[currentQuestionIndex];
+                const prefixes = ['a.', 'b.', 'c.', 'd.'];
+
+                questionContainer.innerHTML = '';
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-blue-600 text-white p-5 rounded-lg text-center text-xl font-medium animate-fade-in-slide-up';
+                questionElement.style.animationDelay = '0.2s';
+                questionElement.innerHTML = `
+                    <p class="text-sm opacity-80 mb-2">Question ${currentQuestionIndex + 1} of ${currentStory.questions.length}</p>
+                    ${currentQuestion.question}
+                `;
+                questionContainer.appendChild(questionElement);
+
+                optionsContainer.innerHTML = '';
+                currentQuestion.options.forEach((option, index) => {
+                    const optionElement = document.createElement('button');
+                    optionElement.className = `p-4 rounded-lg font-semibold text-left option-box animate-slide-in option-${index + 1}`;
+                    // *** THIS IS THE CHANGED LINE ***
+                    optionElement.textContent = `${prefixes[index]} ${option}`;
+                    optionElement.onclick = () => selectAnswer(option, optionElement);
+                    optionsContainer.appendChild(optionElement);
+                });
+            }
+
+            // This function handles the display of a new story and the first question
+            function displayNewStory() {
+                transitionContent.classList.remove('transition-out');
+                transitionContent.classList.add('transition-in');
+                
+                readingPassageContainer.classList.remove('hidden');
+                quizArea.classList.remove('hidden');
+                resultsArea.classList.add('hidden');
+
+                const currentStory = stories[currentStoryIndex];
+                
+                readingPassageContainer.innerHTML = `
+                    <h2 class="text-xl font-bold text-gray-800 mb-3 animate-fade-in-slide-up">Story ${currentStoryIndex + 1} of ${stories.length}: ${currentStory.title}</h2>
+                    <p class="text-gray-700 leading-relaxed animate-fade-in-slide-up whitespace-pre-line" style="animation-delay: 0.1s;">${currentStory.excerpt}</p>
+                `;
+                
+                updateQuizArea();
+            }
+
+            function selectAnswer(selectedOption, selectedElement) {
+                const currentQuestion = stories[currentStoryIndex].questions[currentQuestionIndex];
+                if (selectedOption === currentQuestion.answer) {
+                    score++;
+                    selectedElement.classList.add('correct');
+                } else {
+                    selectedElement.classList.add('incorrect');
+                }
+
+                Array.from(optionsContainer.children).forEach(child => {
+                    child.classList.add('disabled');
+                    // Check the text content without the "a. " prefix
+                    if(child.textContent.substring(3) === currentQuestion.answer) {
+                        child.classList.add('correct');
+                    }
+                });
+
+                const currentStory = stories[currentStoryIndex];
+                if (currentQuestionIndex === currentStory.questions.length - 1) {
+                    if (currentStoryIndex === stories.length - 1) {
+                        nextButton.textContent = 'Finish Quiz \u2192';
+                    } else {
+                        nextButton.textContent = 'Next Story \u2192';
+                    }
+                } else {
+                    nextButton.textContent = 'Next Question \u2192';
+                }
+                nextButton.classList.remove('hidden');
+            }
+
+            function showResults() {
+                transitionContent.classList.remove('transition-out');
+                transitionContent.classList.add('transition-in');
+                readingPassageContainer.classList.add('hidden');
+                quizArea.classList.add('hidden');
+                resultsArea.classList.remove('hidden');
+                scoreText.textContent = `You scored ${score} out of ${totalQuestions}!`;
+            }
+            
+            nextButton.addEventListener('click', () => {
+                nextButton.classList.add('hidden');
+                const currentStory = stories[currentStoryIndex];
+
+                // Check if we are moving to a new question WITHIN the same story
+                if (currentQuestionIndex < currentStory.questions.length - 1) {
+                    // Just animate the quiz area for the next question
+                    quizArea.classList.add('transition-out');
+                    setTimeout(() => {
+                        currentQuestionIndex++;
+                        updateQuizArea();
+                        quizArea.classList.remove('transition-out');
+                        quizArea.classList.add('transition-in');
+                    }, 400);
+                } else {
+                    // This is the last question of a story, so do the "magical" transition for the whole block
+                    transitionContent.classList.remove('transition-in');
+                    transitionContent.classList.add('transition-out');
+                    setTimeout(() => {
+                        currentStoryIndex++;
+                        currentQuestionIndex = 0;
+                        if (currentStoryIndex < stories.length) {
+                            displayNewStory();
+                        } else {
+                            showResults();
+                        }
+                    }, 400);
+                }
+            });
+
+            restartButton.addEventListener('click', () => {
+                transitionContent.classList.remove('transition-in');
+                transitionContent.classList.add('transition-out');
+                setTimeout(() => {
+                    currentStoryIndex = 0;
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    displayNewStory();
+                }, 400);
+            });
+
+            // --- START THE QUIZ ---
+            displayNewStory();
+        });
+    </script>
+</body>
+</html>

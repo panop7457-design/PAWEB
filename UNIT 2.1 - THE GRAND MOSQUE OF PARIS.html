@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grand Mosque of Paris: A Story of Courage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted #4a90e2;
+            cursor: pointer;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        /* Styles for Tabs */
+        .tab-panel {
+            display: none; /* Hide all panels by default */
+            animation: fadeIn 0.5s;
+        }
+        .tab-panel.active {
+            display: block; /* Show active panel */
+        }
+        .tab-button.active {
+            border-color: #3b82f6;
+            background-color: #3b82f6;
+            color: white;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <div class="bg-white rounded-lg shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="p-6 bg-gray-800 text-white text-center">
+                 <h1 class="text-3xl md:text-4xl font-bold">The Grand Mosque of Paris</h1>
+                 <p class="text-lg md:text-xl font-light">A Story of Courage</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div id="tabs-nav" class="flex flex-wrap justify-center border-b border-gray-200 bg-gray-50">
+                <button data-tab="tab-intro" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">Introduction</button>
+                <button data-tab="tab-mosque" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">A Fortress of Hope</button>
+                <button data-tab="tab-network" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">The Rescue Network</button>
+                <button data-tab="tab-escape" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">The Escape</button>
+                <button data-tab="tab-heroes" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">The Heroes</button>
+                <button data-tab="tab-lesson" class="tab-button text-sm md:text-base font-medium p-4 border-b-4 border-transparent hover:bg-gray-200 transition">The Lesson</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabs-content" class="p-6 md:p-10">
+                <!-- Tab 1: Introduction -->
+                <div id="tab-intro" class="tab-panel">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1542181630-24758a129661?q=80&w=2070&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://placehold.co/1200x400/E2E8F0/4A5568?text=Paris+1940s';" alt="Historic Paris street" class="rounded-lg shadow-md mb-8 w-full max-h-96 object-cover">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">A Terrifying Time in Paris</h2>
+                        <p class="max-w-3xl mx-auto text-lg leading-relaxed">
+                            After the Nazis conquered France in 1940, the country fell under the control of the Vichy government. This <span class="tooltip font-bold text-blue-600">regime<span class="tooltiptext">A government, especially an authoritarian one.</span></span> supported Hitler's plan to rid the world of Jews. In Paris, no Jew was safe from arrest and <span class="tooltip font-bold text-blue-600">deportation<span class="tooltiptext">The action of expelling a foreigner from a country.</span></span>. Few Parisians were willing to help, as the risk was too great.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 2: The Mosque -->
+                <div id="tab-mosque" class="tab-panel">
+                     <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1590241830482-634657c544e0?q=80&w=2070&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://placehold.co/1200x400/E2E8F0/4A5568?text=Grand+Mosque+of+Paris';" alt="The Grand Mosque of Paris" class="rounded-lg shadow-md mb-8 w-full max-h-96 object-cover">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">A Fortress of Hope</h2>
+                        <p class="max-w-3xl mx-auto text-lg leading-relaxed">
+                            Yet, many Jewish children survived. Their sanctuary? The Grand Mosque of Paris. This fortress-like structure, the size of a city block, was built in 1926 to thank the North African Muslims who fought for France in World War I. In 1940, it became an ideal hiding place and escape route for Jews on the run.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 3: The Network -->
+                <div id="tab-network" class="tab-panel">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">An Extensive Network of Heroes</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="card bg-gray-50 p-6 rounded-lg shadow-lg text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                            <h3 class="text-2xl font-bold mb-2">False Papers</h3>
+                            <p>Rescuers created false birth certificates for Jewish children, claiming they were Muslim. This was the first step to creating a new identity and avoiding capture.</p>
+                        </div>
+                        <div class="card bg-gray-50 p-6 rounded-lg shadow-lg text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            <h3 class="text-2xl font-bold mb-2">Safe Houses</h3>
+                            <p>Children were taken from <span class="tooltip font-bold text-red-600">detention<span class="tooltiptext">The state of being held in custody; confinement.</span></span> centers or homes and sheltered temporarily in safe houses.</p>
+                        </div>
+                        <div class="card bg-gray-50 p-6 rounded-lg shadow-lg text-center">
+                            <svg class="w-16 h-16 mx-auto mb-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h6l2-2h2l-2 2z"></path></svg>
+                            <h3 class="text-2xl font-bold mb-2">Cultural Coaching</h3>
+                            <p>Some Muslims helped Jews avoid detection by coaching them to speak and act like Arabs, helping them blend in and pass as Muslim.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: The Escape -->
+                <div id="tab-escape" class="tab-panel">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1551707527-a36994518b24?q=80&w=1974&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://placehold.co/1200x400/E2E8F0/4A5568?text=Paris+Sewers';" alt="Paris Sewer Tunnels" class="rounded-lg shadow-md mb-8 w-full max-h-96 object-cover">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">The Underground Escape</h2>
+                        <p class="max-w-3xl mx-auto text-lg leading-relaxed">
+                            Directly beneath the mosque lay the Paris sewer system: a complicated web of underground passages. This network served as a hiding place and an escape route for <span class="tooltip font-bold text-yellow-400">fugitives<span class="tooltiptext">A person who has escaped from a place or is in hiding, especially to avoid arrest or persecution.</span></span>. The tunnels reached the Seine River, where barges smuggled people to safety.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 5: The Heroes -->
+                <div id="tab-heroes" class="tab-panel">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/3 text-center mb-8 md:mb-0 md:pr-8">
+                            <img src="https://placehold.co/400x400/E2E8F0/4A5568?text=Si+Kaddour+Benghabrit" onerror="this.onerror=null;this.src='https://placehold.co/400x400/E2E8F0/4A5568?text=Image+Not+Found';" alt="Portrait of Si Kaddour Benghabrit" class="rounded-full shadow-2xl mx-auto w-48 h-48 md:w-64 md:h-64 object-cover">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-6">The Soul of the Rescue</h2>
+                            <p class="text-lg leading-relaxed mb-4">
+                                Many believe the "soul" of the rescue effort was the mosque's rector, <strong>Si Kaddour Benghabrit</strong>. He personally wrote out false birth certificates for Jewish children. He is also thought to have set up an alarm system, warning fugitives to run into the women's prayer section, where men were forbidden to enter, to escape raids.
+                            </p>
+                            <p class="text-lg leading-relaxed">
+                                Other Muslims also took a stand, refusing to reveal the whereabouts of fugitives. Their collective bravery saved countless lives.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 6: The Lesson -->
+                <div id="tab-lesson" class="tab-panel">
+                    <div class="text-center bg-gray-800 text-white rounded-lg p-10">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">What Can We Learn From the Past?</h2>
+                        <blockquote class="max-w-3xl mx-auto text-lg md:text-xl italic leading-relaxed">
+                            "In life and death situations, there are always people who can be counted on to do the right thing."
+                        </blockquote>
+                        <cite class="block mt-4 text-gray-400">- Albert Assouline, a North African Jew who found refuge at the Paris mosque.</cite>
+                        <p class="max-w-3xl mx-auto text-lg mt-8">
+                            The heroic actions of Paris's Muslim community during a horrific time in world history show us that compassion, courage, and humanity can shine brightly even in the darkest of times.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // This script handles the tab navigation functionality.
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            // Function to switch tabs
+            function switchTab(tabId) {
+                // Deactivate all buttons and hide all panels
+                tabButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+                tabPanels.forEach(panel => {
+                    panel.classList.remove('active');
+                });
+
+                // Activate the clicked button and corresponding panel
+                const activeButton = document.querySelector(`[data-tab="${tabId}"]`);
+                const activePanel = document.getElementById(tabId);
+
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                }
+                if (activePanel) {
+                    activePanel.classList.add('active');
+                }
+            }
+
+            // Add click event listeners to all tab buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+
+            // Activate the first tab by default
+            if (tabButtons.length > 0) {
+                const firstTabId = tabButtons[0].getAttribute('data-tab');
+                switchTab(firstTabId);
+            }
+        });
+    </script>
+
+</body>
+</html>
